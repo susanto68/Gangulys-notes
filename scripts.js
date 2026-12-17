@@ -126,6 +126,7 @@ let portalIntroUtterance = null;
 let portalIntroAudio = null;
 let portalIntroVoicesReadyPromise = null;
 const PORTAL_INTRO_AUDIO_URL = '/audio/portal-introduction.wav?v=20260517-static-intro-audio';
+const PORTAL_INTRO_VOLUME = 0.12;
 const PORTAL_INTRO_PLAYED_STORAGE_KEY = 'sirgangulyPortalIntroPlayed';
 let portalIntroSpeechInitialized = false;
 let portalIntroAutoplayInProgress = false;
@@ -253,6 +254,7 @@ async function playPortalIntroductionAudio(status, reason) {
     try {
         portalIntroAudio = new Audio(PORTAL_INTRO_AUDIO_URL);
         portalIntroAudio.preload = 'auto';
+        portalIntroAudio.volume = PORTAL_INTRO_VOLUME;
         portalIntroAudio.playbackRate = 1.08;
         setPortalIntroSpeakingState('Teacher introduction is playing.');
 
@@ -294,7 +296,7 @@ function speakPortalIntroductionWithSynthesis(status, attempt) {
         if (selectedVoice) utterance.voice = selectedVoice;
         utterance.pitch = 0.72;
         utterance.rate = 0.92;
-        utterance.volume = 1;
+        utterance.volume = PORTAL_INTRO_VOLUME;
 
         const settle = (handler, value) => {
             if (settled) return;
